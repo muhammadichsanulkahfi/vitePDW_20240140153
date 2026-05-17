@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Form Registrasi Mahasiswa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f1a;
+      --surface: #13162a;
+      --card: #1a1e36;
+      --border: #2a2f52;
+      --accent: #7c6af7;
+      --accent2: #f97b6b;
+      --accent3: #4ecdc4;
+      --text: #e8eaf6;
+      --muted: #8890b8;
+      --success: #4ecdc4;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .page-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+    }
+
+    .header p {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 1rem;
+      background: rgba(124,106,247,0.15);
+      border: 1px solid rgba(124,106,247,0.3);
+      color: #a89ffa;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card::after {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(124,106,247,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    label span.required {
+      color: var(--accent2);
+      margin-left: 3px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.6);
+      cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,106,247,0.15);
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+
+    select {
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    select option {
+      background: #1a1e36;
+      color: var(--text);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+      grid-column: 1 / -1;
+    }
+
+    .section-label {
+      grid-column: 1 / -1;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .submit-btn {
+      grid-column: 1 / -1;
+      margin-top: 0.5rem;
+      background: linear-gradient(135deg, var(--accent) 0%, #5e4fd4 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.95rem 2rem;
+      transition: transform 0.15s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(124,106,247,0.35);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .result-section {
+      display: none;
+      margin-top: 2rem;
+    }
+
+    .result-section.visible {
+      display: block;
+    }
+
+    .result-card {
+      background: var(--card);
+      border: 1px solid rgba(78,205,196,0.3);
+      border-radius: var(--radius);
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent3), var(--accent));
+    }
+
+    .result-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result-title .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba(78,205,196,0.15);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .result-item {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .result-item.highlight {
+      border-color: rgba(124,106,247,0.4);
+      background: rgba(124,106,247,0.07);
+    }
+
+    .result-item.highlight-date {
+      border-color: rgba(249,123,107,0.4);
+      background: rgba(249,123,107,0.07);
+    }
+
+    .result-item .ri-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .result-item .ri-value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .result-item.highlight .ri-value {
+      color: #a89ffa;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+    }
+
+    .result-item.highlight-date .ri-value {
+      color: #fab8ad;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .chip {
+      display: inline-block;
+      background: rgba(78,205,196,0.12);
+      color: var(--accent3);
+      border: 1px solid rgba(78,205,196,0.25);
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 580px) {
+      .form-grid, .result-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="header">
+    <div class="badge">Praktikum Web — Tugas 12</div>
+    <h1>Form Registrasi<br>Mahasiswa</h1>
+    <p>Isi data diri kamu dengan lengkap dan benar</p>
+  </div>
+
+  <div class="form-card">
+    <form id="regForm">
+      <div class="form-grid">
+
+        <div class="section-label">Data Pribadi</div>
+
+        <div class="form-group">
+          <label>Nama Lengkap <span class="required">*</span></label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" required />
+        </div>
+
+        <div class="form-group">
+          <label>NIM <span class="required">*</span></label>
+          <input type="text" id="nim" placeholder="Contoh: 20200140001" required />
+        </div>
+
+        <div class="form-group">
+          <label>Email <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="nama@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label>Nomor Telepon</label>
+          <input type="text" id="telepon" placeholder="08xxxxxxxxxx" />
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-label">Data Akademik</div>
+
+        <!-- SELECT DROPDOWN 1 -->
+        <div class="form-group">
+          <label>Program Studi <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select id="prodi" required>
+              <option value="" disabled selected>-- Pilih Prodi --</option>
+              <option value="Teknik Informatika">Teknik Informatika</option>
+              <option value="Sistem Informasi">Sistem Informasi</option>
+              <option value="Ilmu Komputer">Ilmu Komputer</option>
+              <option value="Teknik Elektro">Teknik Elektro</option>
+              <option value="Teknik Sipil">Teknik Sipil</option>
+              <option value="Manajemen">Manajemen</option>
+              <option value="Akuntansi">Akuntansi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SELECT DROPDOWN 2 -->
+        <div class="form-group">
+          <label>Semester <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select id="semester" required>
+              <option value="" disabled selected>-- Pilih Semester --</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SELECT DROPDOWN 3 -->
+        <div class="form-group">
+          <label>Jenis Kelamin <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select id="gender" required>
+              <option value="" disabled selected>-- Pilih --</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- DATE INPUT -->
+        <div class="form-group">
+          <label>Tanggal Lahir <span class="required">*</span></label>
+          <input type="date" id="tanggalLahir" required />
+        </div>
+
+        <!-- DATE INPUT 2 -->
+        <div class="form-group">
+          <label>Tanggal Daftar <span class="required">*</span></label>
+          <input type="date" id="tanggalDaftar" required />
+        </div>
+
+        <!-- SELECT STATUS -->
+        <div class="form-group">
+          <label>Status Mahasiswa</label>
+          <div class="select-wrapper">
+            <select id="status">
+              <option value="" disabled selected>-- Pilih Status --</option>
+              <option value="Aktif">Aktif</option>
+              <option value="Cuti">Cuti</option>
+              <option value="Non-Aktif">Non-Aktif</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Tampilkan Data ➜</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- RESULT SECTION -->
+  <div class="result-section" id="resultSection">
+    <div class="result-card">
+      <div class="result-title">
+        <span class="icon">✓</span>
+        Data Berhasil Ditampilkan
+      </div>
+
+      <div class="result-grid" id="resultGrid"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nama        = document.getElementById('nama').value;
+    const nim         = document.getElementById('nim').value;
+    const email       = document.getElementById('email').value;
+    const telepon     = document.getElementById('telepon').value || '-';
+    const prodi       = document.getElementById('prodi').value;
+    const semester    = document.getElementById('semester').value;
+    const gender      = document.getElementById('gender').value;
+    const status      = document.getElementById('status').value || '-';
+
+    const tglLahirRaw  = document.getElementById('tanggalLahir').value;
+    const tglDaftarRaw = document.getElementById('tanggalDaftar').value;
+
+    function formatTanggal(val) {
+      if (!val) return '-';
+      const d = new Date(val);
+      const opts = { day: 'numeric', month: 'long', year: 'numeric' };
+      return d.toLocaleDateString('id-ID', opts);
+    }
+
+    function hitungUsia(tglLahir) {
+      if (!tglLahir) return '';
+      const today = new Date();
+      const lahir = new Date(tglLahir);
+      let usia = today.getFullYear() - lahir.getFullYear();
+      const m = today.getMonth() - lahir.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < lahir.getDate())) usia--;
+      return usia;
+    }
+
+    const tglLahir  = formatTanggal(tglLahirRaw);
+    const tglDaftar = formatTanggal(tglDaftarRaw);
+    const usia      = hitungUsia(tglLahirRaw);
+
+    const items = [
+      { label: 'Nama Lengkap', value: nama, cls: '' },
+      { label: 'NIM', value: nim, cls: '' },
+      { label: 'Email', value: email, cls: '' },
+      { label: 'Nomor Telepon', value: telepon, cls: '' },
+      { label: 'Program Studi', value: prodi, cls: 'highlight' },
+      { label: 'Semester', value: 'Semester ' + semester, cls: 'highlight' },
+      { label: 'Jenis Kelamin', value: gender, cls: 'highlight' },
+      { label: 'Status Mahasiswa', value: status, cls: '' },
+      { label: 'Tanggal Lahir', value: tglLahir + (usia ? '<span class="chip">Usia ' + usia + ' tahun</span>' : ''), cls: 'highlight-date' },
+      { label: 'Tanggal Daftar', value: tglDaftar, cls: 'highlight-date' },
+    ];
+
+    const grid = document.getElementById('resultGrid');
+    grid.innerHTML = items.map(item => `
+      <div class="result-item ${item.cls}">
+        <div class="ri-label">${item.label}</div>
+        <div class="ri-value">${item.value}</div>
+      </div>
+    `).join('');
+
+    const resultSection = document.getElementById('resultSection');
+    resultSection.classList.add('visible');
+    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+</body>
+</html>
